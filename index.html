@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antes de reservar — Upper-Eat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111111;
+    --ink-soft: #333333;
+    --ink-muted: #888888;
+    --paper: #ffffff;
+    --cream: #f5f5f5;
+    --gold: #c00300;
+    --gold-light: #c00300;
+    --gold-pale: #ffffff;
+    --rule: #dddddd;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Lato', system-ui, sans-serif;
+  }
+
+  body {
+    background: #f0f0f0;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 40px auto;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--gold);
+  }
+
+  /* ── COVER ── */
+  .cover {
+    padding: 64px 60px 56px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .brand-tag {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #dddddd;
+  }
+
+  .cover-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+
+  .cover-title {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .cover-subtitle {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .meta-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .cover-ornament {
+    position: absolute;
+    right: 60px;
+    top: 64px;
+    font-family: var(--serif);
+    font-size: 160px;
+    font-weight: 300;
+    font-style: italic;
+    color: #eeeeee;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ── INTRO ── */
+  .intro-block {
+    padding: 48px 60px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--gold-pale);
+  }
+
+  .intro-block p {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .intro-block p:last-child { margin-bottom: 0; }
+
+  .intro-question {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    margin: 24px 0;
+  }
+
+  /* ── SCORE TRACKER ── */
+  .score-tracker {
+    padding: 20px 60px;
+    background: var(--ink);
+    border-bottom: 1px solid #222222;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .score-progress-wrap {
+    flex: 1;
+  }
+
+  .score-progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .score-progress-text {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .score-progress-count {
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .score-bar-track {
+    height: 3px;
+    background: #222222;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .score-level-badge {
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .score-level-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  .score-level-name {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--paper);
+    white-space: nowrap;
+    transition: all 0.3s ease;
+  }
+
+  .score-dots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin-top: 4px;
+    justify-content: flex-end;
+  }
+
+  .score-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid #2a2a2a;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  .score-dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-label {
+    padding: 32px 60px 0;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── QUESTION ── */
+  .question-block {
+    padding: 32px 60px;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.3s ease;
+  }
+
+  .question-block.answered {
+    background: #ffffff;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .q-number {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 32px;
+    margin-top: -4px;
+    transition: color 0.3s;
+  }
+
+  .question-block.answered .q-number {
+    color: var(--gold);
+  }
+
+  .q-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .q-check-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--rule);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: all 0.3s ease;
+    font-size: 10px;
+    color: transparent;
+    margin-top: 4px;
+  }
+
+  .question-block.answered .q-check-indicator {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    margin-bottom: 20px;
+    padding-left: 52px;
+  }
+
+  .options-grid.one-col {
+    grid-template-columns: 1fr;
+  }
+
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 6px 0;
+    transition: color 0.15s;
+  }
+
+  .opt-label:hover { color: var(--gold); }
+
+  .opt-check {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--rule);
+    border-radius: 2px;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.15s;
+    background: white;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .opt-check:checked {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .opt-check:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 5px;
+    width: 6px; height: 9px;
+    border: 2px solid white;
+    border-top: none;
+    border-left: none;
+    transform: rotate(40deg);
+  }
+
+  .opt-text {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  .open-field {
+    padding-left: 52px;
+  }
+
+  .open-field textarea {
+    width: 100%;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: white;
+    padding: 12px 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .open-field textarea::placeholder { color: var(--ink-muted); }
+  .open-field textarea:focus { border-color: var(--gold); }
+
+  .q-insight {
+    margin-top: 16px;
+    padding: 12px 16px 12px 52px;
+    background: var(--gold-pale);
+    border-left: 2px solid #dddddd;
+  }
+
+  .q-insight-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .q-insight p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ── RESULT CTA ── */
+  .result-trigger-wrap {
+    padding: 32px 60px;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+    display: none;
+  }
+
+  .result-trigger-wrap.visible {
+    display: block;
+  }
+
+  .result-trigger-hint {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  .result-trigger-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .result-trigger-btn:hover { background: var(--ink-soft); }
+
+  /* ── RESULT SECTION ── */
+  .result-section {
+    display: none;
+    background: var(--ink);
+    border-top: 1px solid #2a241e;
+    overflow: hidden;
+  }
+
+  .result-section.visible {
+    display: block;
+    animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-inner {
+    padding: 48px 60px;
+  }
+
+  .result-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .result-level-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .result-level-name {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--paper);
+    line-height: 1;
+  }
+
+  .result-score-display {
+    margin-bottom: 8px;
+  }
+
+  .result-score-num {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .result-dots-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .result-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid #333333;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  .result-dot.lit {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .result-divider {
+    height: 1px;
+    background: #222222;
+    margin: 24px 0;
+  }
+
+  .result-description {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 300;
+    color: #cccccc;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .result-recs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .result-rec-card {
+    background: #1a1a1a;
+    padding: 16px;
+    border-left: 2px solid var(--gold);
+  }
+
+  .result-rec-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .result-rec-text {
+    font-size: 13px;
+    color: #cccccc;
+    line-height: 1.5;
+  }
+
+  .result-uppereeat-note {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .result-uppereeat-icon {
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .result-uppereeat-text {
+    font-size: 13px;
+    color: #cccccc;
+    line-height: 1.6;
+  }
+
+  .result-uppereeat-text strong {
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  /* ── MATRIX ── */
+  .matrix-section {
+    padding: 40px 60px;
+    border-top: 1px solid var(--rule);
+    background: var(--ink);
+  }
+
+  .matrix-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--paper);
+    margin-bottom: 6px;
+  }
+
+  .matrix-subtitle {
+    font-size: 13px;
+    color: #888888;
+    margin-bottom: 32px;
+    letter-spacing: 0.05em;
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .matrix-table thead th {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0 0 12px;
+    text-align: left;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .matrix-table thead th:not(:first-child) {
+    padding-left: 16px;
+  }
+
+  .matrix-table tbody tr {
+    border-bottom: 1px solid #222222;
+    transition: background 0.15s;
+  }
+
+  .matrix-table tbody tr:hover {
+    background: #1a1a1a;
+  }
+
+  .matrix-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .matrix-table td {
+    padding: 14px 0;
+    vertical-align: top;
+    color: #cccccc;
+    line-height: 1.45;
+  }
+
+  .matrix-table td:not(:first-child) {
+    padding-left: 16px;
+  }
+
+  .matrix-table td:first-child {
+    font-weight: 500;
+    color: var(--paper);
+    white-space: nowrap;
+    padding-right: 16px;
+    min-width: 180px;
+  }
+
+  .matrix-table td.avoid {
+    color: #666666;
+    font-style: italic;
+  }
+
+  /* ── CLOSE ── */
+  .close-section {
+    padding: 48px 60px;
+    border-top: 1px solid #222222;
+    background: var(--ink);
+  }
+
+  .close-text {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 300;
+    color: #cccccc;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .close-text strong {
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 56px 60px;
+    background: var(--gold-pale);
+    border-top: 3px solid var(--gold);
+  }
+
+  .cta-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .cta-title {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .cta-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-wrap.full {
+    grid-column: 1 / -1;
+  }
+
+  .field-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .field-wrap input,
+  .field-wrap select,
+  .field-wrap textarea {
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: white;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .field-wrap input::placeholder,
+  .field-wrap textarea::placeholder { color: var(--ink-muted); }
+  .field-wrap input:focus,
+  .field-wrap select:focus,
+  .field-wrap textarea:focus { border-color: var(--gold); }
+
+  .field-wrap select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7e73' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-decoration: none;
+  }
+
+  .cta-btn:hover { background: #9a7632; }
+  .cta-btn:active { transform: scale(0.99); }
+
+  .cta-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 20px 60px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-url {
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── DIVIDER ── */
+  .rule-ornament {
+    text-align: center;
+    color: #cccccc;
+    font-family: var(--serif);
+    font-size: 20px;
+    margin: 0;
+    padding: 16px 0;
+    letter-spacing: 0.4em;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ── LEVEL HIGHLIGHT ── */
+  .level-scale {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
+  }
+
+  .level-scale-item {
+    flex: 1;
+    padding: 10px 8px;
+    text-align: center;
+    background: #1a1a1a;
+    border-right: 1px solid #2a2a2a;
+    transition: all 0.3s ease;
+    font-size: 11px;
+    color: #555555;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .level-scale-item:last-child {
+    border-right: none;
+  }
+
+  .level-scale-item.current {
+    background: var(--gold);
+    color: white;
+    font-weight: 500;
+  }
+
+  .level-scale-item span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 600px) {
+    .cover { padding: 40px 28px 36px; }
+    .cover-title { font-size: 38px; }
+    .cover-ornament { display: none; }
+    .question-block, .intro-block, .section-label { padding-left: 28px; padding-right: 28px; }
+    .options-grid { padding-left: 0; grid-template-columns: 1fr; }
+    .q-insight { padding-left: 16px; }
+    .open-field { padding-left: 0; }
+    .matrix-section, .close-section { padding: 32px 28px; }
+    .matrix-table td:first-child { min-width: 120px; font-size: 12px; }
+    .cta-section { padding: 40px 28px; }
+    .cta-fields { grid-template-columns: 1fr; }
+    .footer { padding: 16px 28px; }
+    .score-tracker { padding: 16px 28px; }
+    .result-inner { padding: 32px 28px; }
+    .result-recs { grid-template-columns: 1fr; }
+    .result-trigger-wrap { padding: 24px 28px; }
+    .result-level-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .level-scale-item { font-size: 9px; padding: 8px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-ornament">7</div>
+    <div class="brand-tag" style="margin-bottom:40px; display:flex; align-items:center; justify-content:space-between;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304.4 81.1" style="height:32px;width:auto;display:block;"><defs><style>.ld0{fill:#111111;}</style></defs><path class="ld0" d="M0,0h19.7v.4h-6.4v37.3c0,8,5.9,12.1,11.6,12.1,9.5,0,15.5-5.2,15.5-15.6V.5h-5.9V.1h13.2v.4h-6.9v34.5c0,10.9-7,15.4-16,15.4s-18.3-4.6-18.5-13.9V.5H0V0Z"/><path class="ld0" d="M53.4,17.4h-5.1v-.4h11.3v6.1c1-2.8,5.1-6.7,10.4-6.7,8.8,0,15.1,6.6,15.1,17.3s-6.5,16.7-15.7,16.7-8.7-4.2-9.8-6.7v22.9h5.7v.4h-17v-.4h5.1V17.4ZM59.6,40.1c0,5.4,4.4,9.8,9.9,9.9,7.2,0,9.1-7.4,9.1-16.7s-2.2-16.5-8.7-16.5c-5.6,0-10.3,3.8-10.3,10.4v12.9Z"/><path class="ld0" d="M131.9,39.2c1.4,5.5,3.2,11.1,9.8,11.1s11.3-5.3,12.2-7.2h.4c-1,2.6-4.3,7.6-12.6,7.6s-16.4-7-16.4-17.3,4.6-17.1,15.4-17.1,14.3,11,14.3,14.2c0,.2,0,.3,0,.5h-23.7c-.3,2.7,0,5.4.5,8.1ZM148.5,28.6c0-5-1.8-11.9-7.7-11.9s-8.2,6.7-9.2,11.7c-.2,1.2-.3,2.3-.3,2.3h17.2v-2.1Z"/><path class="ld0" d="M168.9,29.9c.9-3.5,3.8-12.8,9.5-13.3,4.2-.3,5.9,1.4,6.4,4.2.3,1.1-.3,2.3-1.4,2.7-.2,0-.3,0-.5,0-1.4,0-2.7-1.1-3-3-.3-1.7-.8-2.8-3.1-2.8-3.3,0-8.4,8.8-8.1,18.8v13h5.8v.4h-17v-.4h5.3V17.4h-5.3v-.4h11.1"/><path class="ld0" d="M192.2.4h-5.9V0h36v12.8h-.5c-.1-7.4-5-12.4-12.2-12.4h-10.5v23h5c7,0,9.4-4.5,9.4-9.1h.4v18.7h-.4c0-5.4-2.4-9.2-9.5-9.2h-5v25.7h9.2c10.9,0,16.3-2.8,16.3-14.8h.4v15.2h-38.6v-.4h5.9V.4Z"/><path class="ld0" d="M255.4,45c0,1.4.4,4.6,2.4,4.6s3.4-2,4.6-3.8h.4c-1.7,2.5-2.9,4.6-7,4.6-3.5,0-5.7-2.6-5.9-7.2-.4,1-1,2-1.6,2.9-.9,1.2-2.3,4.5-10.1,4.5s-9.5-3.5-9.5-8.7c0-8.5,11.2-10,18.9-10h2.2v-9.9c0-3.5-3.2-5.1-6.9-5.1s-7,1.4-7,4.1.8,2.2.8,3.9c.2,1-.6,2-1.6,2.2-.2,0-.4,0-.6,0-1.6,0-3-1.1-3.1-2.7-.4-3.8,4.1-8.1,11.6-8.1s12.5,3,12.5,8.8v19.8ZM247.8,32.3c-5.5,0-12.3.4-12.3,8.5s.5,9.2,5.3,9.2c6,0,8.2-5.7,9-7.5v-10.1h-2Z"/><path class="ld0" d="M267.3,17.4h-5.2v-.4h5.2l5-8.8h.8v8.8h8.5v.4h-8.5v28.4c0,2.9,1.2,4,3.4,4,2.2,0,4.2-1.5,4.9-3.6h.4c-.9,2.7-3.6,4.5-6.4,4.3-4.9,0-8.1-2.8-8.1-6.6v-26.5Z"/><path class="ld0" d="M91.3,17.4h-5.1v-.4h11.3v6.1c1-2.8,5.1-6.7,10.4-6.7,8.9,0,15.1,6.6,15.1,17.3s-6.5,16.7-15.7,16.7-8.7-4.2-9.8-6.7v22.9h5.7v.4h-17v-.4h5.1V17.4ZM97.5,40.1c0,5.4,4.4,9.8,9.9,9.9,7.2,0,9.1-7.4,9.1-16.7s-2.2-16.5-8.7-16.5c-5.6,0-10.3,3.8-10.3,10.4v12.9Z"/></svg>
+      <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted);">The Corporate Table</span>
+    </div>
+    <div class="cover-eyebrow">Checklist para comidas de empresa</div>
+    <h1 class="cover-title">Antes de<br><em>reservar</em></h1>
+    <p class="cover-subtitle">7 preguntas para descubrir el nivel estratégico de tu próxima comida de empresa — y elegir la mesa adecuada.</p>
+    <div class="cover-meta">
+      <div class="meta-item">
+        <span class="meta-label">Tiempo</span>
+        <span class="meta-value">2 minutos</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Resultado</span>
+        <span class="meta-value">Perfil de ocasión</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Por</span>
+        <span class="meta-value">UpperEat</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-block">
+    <p>Una comida corporativa rara vez es solo una comida. Puede servir para cuidar a un cliente, cerrar una conversación, reunir a un equipo o recibir a invitados internacionales.</p>
+    <p>Por eso, antes de preguntar <em>"¿qué restaurante reservamos?"</em>, conviene hacerse otra pregunta:</p>
+    <div class="intro-question">¿Qué tiene que pasar en esa mesa?</div>
+    <p>Responde estas 7 preguntas y descubre el perfil de tu comida — y qué tipo de mesa necesitas realmente.</p>
+  </div>
+
+  <!-- SCORE TRACKER -->
+  <div class="score-tracker">
+    <div class="score-progress-wrap">
+      <div class="score-progress-label">
+        <span class="score-progress-text">Tu diagnóstico</span>
+        <span class="score-progress-count" id="progressCount">0 / 7 preguntas</span>
+      </div>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+    <div class="score-level-badge">
+      <div class="score-level-label">Nivel actual</div>
+      <div class="score-level-name" id="currentLevelName">—</div>
+      <div class="score-dots" id="scoreDots">
+        <div class="score-dot" data-dot="1"></div>
+        <div class="score-dot" data-dot="2"></div>
+        <div class="score-dot" data-dot="3"></div>
+        <div class="score-dot" data-dot="4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="section-label" style="padding-top:40px;">Las 7 preguntas</div>
+
+  <!-- Q1 -->
+  <div class="question-block" id="q1" data-question="1">
+    <div class="q-header">
+      <span class="q-number">1</span>
+      <h2 class="q-title">¿Cuál es el objetivo real de la comida?</h2>
+      <div class="q-check-indicator" id="q1-check">✓</div>
+    </div>
+    <div class="options-grid">
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="1" data-score="2"><span class="opt-text">Abrir relación con un cliente</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="1" data-score="2"><span class="opt-text">Cuidar o fidelizar a un cliente actual</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="1" data-score="3"><span class="opt-text">Cerrar una negociación</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="1" data-score="3"><span class="opt-text">Reunir a dirección o comité</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="1" data-score="1"><span class="opt-text">Celebrar con el equipo</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="1" data-score="3"><span class="opt-text">Recibir a invitados internacionales</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="1" data-score="2"><span class="opt-text">Presentar un proyecto</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="1" data-score="1"><span class="opt-text">Otro</span></label>
+    </div>
+    <div class="q-insight">
+      <div class="q-insight-label">Por qué importa</div>
+      <p>No todas las comidas piden el mismo restaurante. Una comida para negociar necesita privacidad. Una comida de equipo necesita energía. Una comida con cliente internacional necesita identidad y buen criterio.</p>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-block" id="q2" data-question="2">
+    <div class="q-header">
+      <span class="q-number">2</span>
+      <h2 class="q-title">¿Quién se sienta a la mesa?</h2>
+      <div class="q-check-indicator" id="q2-check">✓</div>
+    </div>
+    <div class="options-grid">
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="2" data-score="3"><span class="opt-text">Cliente potencial</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="2" data-score="2"><span class="opt-text">Cliente actual</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="2" data-score="3"><span class="opt-text">Dirección</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="2" data-score="1"><span class="opt-text">Equipo interno</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="2" data-score="2"><span class="opt-text">Partners</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="2" data-score="3"><span class="opt-text">Invitados internacionales</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="2" data-score="2"><span class="opt-text">Proveedores estratégicos</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="2" data-score="1"><span class="opt-text">Otro</span></label>
+    </div>
+    <div class="q-insight">
+      <div class="q-insight-label">Por qué importa</div>
+      <p>El restaurante también comunica cómo entiendes a quien tienes delante.</p>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-block" id="q3" data-question="3">
+    <div class="q-header">
+      <span class="q-number">3</span>
+      <h2 class="q-title">¿Qué tono debería tener la comida?</h2>
+      <div class="q-check-indicator" id="q3-check">✓</div>
+    </div>
+    <div class="options-grid">
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="3" data-score="3"><span class="opt-text">Formal</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="3" data-score="2"><span class="opt-text">Elegante pero cercana</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="3" data-score="1"><span class="opt-text">Relajada</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="3" data-score="2"><span class="opt-text">Creativa</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="3" data-score="1"><span class="opt-text">Celebración</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="3" data-score="3"><span class="opt-text">Muy privada</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="3" data-score="2"><span class="opt-text">Local / con identidad de ciudad</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="3" data-score="1"><span class="opt-text">Otro</span></label>
+    </div>
+    <div class="q-insight">
+      <div class="q-insight-label">Por qué importa</div>
+      <p>Un restaurante puede ser excelente y aun así no tener el tono adecuado para esa ocasión.</p>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-block" id="q4" data-question="4">
+    <div class="q-header">
+      <span class="q-number">4</span>
+      <h2 class="q-title">¿Qué nivel de privacidad necesitas?</h2>
+      <div class="q-check-indicator" id="q4-check">✓</div>
+    </div>
+    <div class="options-grid one-col" id="q4-options">
+      <label class="opt-label"><input type="checkbox" class="opt-check exclusive" data-q="4" data-score="3"><span class="opt-text">Alto: conversación sensible o reunión importante</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check exclusive" data-q="4" data-score="2"><span class="opt-text">Medio: comida profesional, pero no confidencial</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check exclusive" data-q="4" data-score="1"><span class="opt-text">Bajo: encuentro social o celebración</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check exclusive" data-q="4" data-score="0"><span class="opt-text">No lo sé todavía</span></label>
+    </div>
+    <div class="q-insight">
+      <div class="q-insight-label">Por qué importa</div>
+      <p>La privacidad no siempre significa reservar una sala. A veces significa buena acústica, distancia entre mesas y servicio discreto.</p>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-block" id="q5" data-question="5">
+    <div class="q-header">
+      <span class="q-number">5</span>
+      <h2 class="q-title">¿Qué no puede fallar?</h2>
+      <div class="q-check-indicator" id="q5-check">✓</div>
+    </div>
+    <div class="options-grid">
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="5" data-score="1"><span class="opt-text">Que se pueda hablar bien</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="5" data-score="1"><span class="opt-text">Que el servicio sea ágil</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="5" data-score="1"><span class="opt-text">Que el menú esté cerrado</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="5" data-score="1"><span class="opt-text">Opciones para dietas o alergias</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="5" data-score="1"><span class="opt-text">Que se pueda facturar a empresa</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="5" data-score="1"><span class="opt-text">Que la ubicación sea cómoda</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="5" data-score="1"><span class="opt-text">Que el espacio tenga buena imagen</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check" data-q="5" data-score="1"><span class="opt-text">Que no parezca improvisado</span></label>
+    </div>
+    <div class="q-insight">
+      <div class="q-insight-label">Por qué importa</div>
+      <p>Lo que no se aclara antes suele aparecer en el peor momento.</p>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-block" id="q6" data-question="6">
+    <div class="q-header">
+      <span class="q-number">6</span>
+      <h2 class="q-title">¿Cuánto tiempo tienes para la comida?</h2>
+      <div class="q-check-indicator" id="q6-check">✓</div>
+    </div>
+    <div class="options-grid one-col">
+      <label class="opt-label"><input type="checkbox" class="opt-check exclusive" data-q="6" data-score="1"><span class="opt-text">Menos de 90 minutos</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check exclusive" data-q="6" data-score="2"><span class="opt-text">90 minutos – 2 horas</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check exclusive" data-q="6" data-score="3"><span class="opt-text">Más de 2 horas / con sobremesa</span></label>
+      <label class="opt-label"><input type="checkbox" class="opt-check exclusive" data-q="6" data-score="0"><span class="opt-text">No está definido todavía</span></label>
+    </div>
+    <div class="q-insight">
+      <div class="q-insight-label">Por qué importa</div>
+      <p>Hay restaurantes perfectos para una sobremesa larga y otros que funcionan mejor cuando el tiempo está medido. Elegir mal el ritmo puede arruinar una buena comida.</p>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-block" id="q7" data-question="7" style="border-bottom: 1px solid var(--rule);">
+    <div class="q-header">
+      <span class="q-number">7</span>
+      <h2 class="q-title">¿Qué quieres que recuerden al salir?</h2>
+      <div class="q-check-indicator" id="q7-check">✓</div>
+    </div>
+    <div class="open-field">
+      <textarea id="q7-textarea" placeholder="Escribe aquí tu respuesta…"></textarea>
+    </div>
+    <div class="q-insight" style="margin-top:16px;">
+      <div class="q-insight-label">Por qué importa</div>
+      <p>La comida termina, pero la sensación que deja sigue trabajando después.</p>
+    </div>
+  </div>
+
+  <!-- RESULT TRIGGER -->
+  <div class="result-trigger-wrap" id="resultTriggerWrap">
+    <p class="result-trigger-hint">Has respondido las 7 preguntas. Ya puedes ver el perfil de tu comida.</p>
+    <button class="result-trigger-btn" id="resultTriggerBtn">Ver el perfil de mi comida →</button>
+  </div>
+
+  <!-- RESULT SECTION -->
+  <div class="result-section" id="resultSection">
+    <div class="result-inner">
+      <div class="result-eyebrow">Tu diagnóstico UpperEat</div>
+
+      <div class="level-scale" id="levelScale">
+        <div class="level-scale-item" data-level="1"><span>Nivel 1</span>Mesa funcional</div>
+        <div class="level-scale-item" data-level="2"><span>Nivel 2</span>Mesa de negocio</div>
+        <div class="level-scale-item" data-level="3"><span>Nivel 3</span>Mesa de representación</div>
+        <div class="level-scale-item" data-level="4"><span>Nivel 4</span>Mesa de protocolo</div>
+      </div>
+
+      <div class="result-level-row">
+        <div class="result-level-name" id="resultLevelName">—</div>
+        <div class="result-score-display">
+          <div class="result-score-num" id="resultScoreNum"></div>
+          <div class="result-dots-row" id="resultDots">
+            <div class="result-dot" data-rdot="1"></div>
+            <div class="result-dot" data-rdot="2"></div>
+            <div class="result-dot" data-rdot="3"></div>
+            <div class="result-dot" data-rdot="4"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-divider"></div>
+
+      <p class="result-description" id="resultDescription">—</p>
+
+      <div class="result-recs" id="resultRecs">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="result-uppereeat-note">
+        <div class="result-uppereeat-icon" style="padding-top:4px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304.4 81.1" style="height:22px;width:auto;display:block;"><defs><style>.lw0{fill:#ffffff;}</style></defs><path class="lw0" d="M0,0h19.7v.4h-6.4v37.3c0,8,5.9,12.1,11.6,12.1,9.5,0,15.5-5.2,15.5-15.6V.5h-5.9V.1h13.2v.4h-6.9v34.5c0,10.9-7,15.4-16,15.4s-18.3-4.6-18.5-13.9V.5H0V0Z"/><path class="lw0" d="M53.4,17.4h-5.1v-.4h11.3v6.1c1-2.8,5.1-6.7,10.4-6.7,8.8,0,15.1,6.6,15.1,17.3s-6.5,16.7-15.7,16.7-8.7-4.2-9.8-6.7v22.9h5.7v.4h-17v-.4h5.1V17.4ZM59.6,40.1c0,5.4,4.4,9.8,9.9,9.9,7.2,0,9.1-7.4,9.1-16.7s-2.2-16.5-8.7-16.5c-5.6,0-10.3,3.8-10.3,10.4v12.9Z"/><path class="lw0" d="M131.9,39.2c1.4,5.5,3.2,11.1,9.8,11.1s11.3-5.3,12.2-7.2h.4c-1,2.6-4.3,7.6-12.6,7.6s-16.4-7-16.4-17.3,4.6-17.1,15.4-17.1,14.3,11,14.3,14.2c0,.2,0,.3,0,.5h-23.7c-.3,2.7,0,5.4.5,8.1ZM148.5,28.6c0-5-1.8-11.9-7.7-11.9s-8.2,6.7-9.2,11.7c-.2,1.2-.3,2.3-.3,2.3h17.2v-2.1Z"/><path class="lw0" d="M168.9,29.9c.9-3.5,3.8-12.8,9.5-13.3,4.2-.3,5.9,1.4,6.4,4.2.3,1.1-.3,2.3-1.4,2.7-.2,0-.3,0-.5,0-1.4,0-2.7-1.1-3-3-.3-1.7-.8-2.8-3.1-2.8-3.3,0-8.4,8.8-8.1,18.8v13h5.8v.4h-17v-.4h5.3V17.4h-5.3v-.4h11.1"/><path class="lw0" d="M192.2.4h-5.9V0h36v12.8h-.5c-.1-7.4-5-12.4-12.2-12.4h-10.5v23h5c7,0,9.4-4.5,9.4-9.1h.4v18.7h-.4c0-5.4-2.4-9.2-9.5-9.2h-5v25.7h9.2c10.9,0,16.3-2.8,16.3-14.8h.4v15.2h-38.6v-.4h5.9V.4Z"/><path class="lw0" d="M255.4,45c0,1.4.4,4.6,2.4,4.6s3.4-2,4.6-3.8h.4c-1.7,2.5-2.9,4.6-7,4.6-3.5,0-5.7-2.6-5.9-7.2-.4,1-1,2-1.6,2.9-.9,1.2-2.3,4.5-10.1,4.5s-9.5-3.5-9.5-8.7c0-8.5,11.2-10,18.9-10h2.2v-9.9c0-3.5-3.2-5.1-6.9-5.1s-7,1.4-7,4.1.8,2.2.8,3.9c.2,1-.6,2-1.6,2.2-.2,0-.4,0-.6,0-1.6,0-3-1.1-3.1-2.7-.4-3.8,4.1-8.1,11.6-8.1s12.5,3,12.5,8.8v19.8ZM247.8,32.3c-5.5,0-12.3.4-12.3,8.5s.5,9.2,5.3,9.2c6,0,8.2-5.7,9-7.5v-10.1h-2Z"/><path class="lw0" d="M267.3,17.4h-5.2v-.4h5.2l5-8.8h.8v8.8h8.5v.4h-8.5v28.4c0,2.9,1.2,4,3.4,4,2.2,0,4.2-1.5,4.9-3.6h.4c-.9,2.7-3.6,4.5-6.4,4.3-4.9,0-8.1-2.8-8.1-6.6v-26.5Z"/><path class="lw0" d="M91.3,17.4h-5.1v-.4h11.3v6.1c1-2.8,5.1-6.7,10.4-6.7,8.9,0,15.1,6.6,15.1,17.3s-6.5,16.7-15.7,16.7-8.7-4.2-9.8-6.7v22.9h5.7v.4h-17v-.4h5.1V17.4ZM97.5,40.1c0,5.4,4.4,9.8,9.9,9.9,7.2,0,9.1-7.4,9.1-16.7s-2.2-16.5-8.7-16.5c-5.6,0-10.3,3.8-10.3,10.4v12.9Z"/></svg></div>
+        <div class="result-uppereeat-text" id="resultUpperEatNote">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORNAMENT -->
+  <div class="rule-ornament">· · ·</div>
+
+  <!-- MATRIX -->
+  <div class="matrix-section">
+    <h2 class="matrix-title">Matriz UpperEat</h2>
+    <p class="matrix-subtitle">Si tu comida es para…</p>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Ocasión</th>
+          <th>Prioriza</th>
+          <th>Evita</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cliente nuevo</td>
+          <td>Comodidad, conversación, ubicación fácil</td>
+          <td class="avoid">Sitios ruidosos o demasiado arriesgados</td>
+        </tr>
+        <tr>
+          <td>Cliente importante</td>
+          <td>Servicio cuidado, privacidad, detalle</td>
+          <td class="avoid">Elegir solo por moda</td>
+        </tr>
+        <tr>
+          <td>Dirección / comité</td>
+          <td>Discreción, tiempos, acústica</td>
+          <td class="avoid">Espacios con mucho tránsito</td>
+        </tr>
+        <tr>
+          <td>Equipo interno</td>
+          <td>Energía, menú claro, ambiente cómodo</td>
+          <td class="avoid">Lugares demasiado rígidos</td>
+        </tr>
+        <tr>
+          <td>Invitados internacionales</td>
+          <td>Identidad local, buena experiencia, acceso fácil</td>
+          <td class="avoid">Sitios turísticos sin carácter</td>
+        </tr>
+        <tr>
+          <td>Negociación</td>
+          <td>Privacidad, calma, servicio no invasivo</td>
+          <td class="avoid">Ruido, interrupciones, mesas expuestas</td>
+        </tr>
+        <tr>
+          <td>Afterwork</td>
+          <td>Flexibilidad, bebida ágil, espacio dinámico</td>
+          <td class="avoid">Formatos demasiado sentados o cerrados</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CLOSE -->
+  <div class="close-section">
+    <p class="close-text">El restaurante adecuado no siempre es el más famoso, el más caro o el más nuevo.<br><br><strong>Es el que encaja con el objetivo de la comida, con las personas que se sientan y con la conversación que tiene que ocurrir.</strong></p>
+    <p class="close-text">En UpperEat no buscamos simplemente restaurantes disponibles. Buscamos la mesa que tiene sentido para cada ocasión corporativa.</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-eyebrow">Siguiente paso</div>
+    <h2 class="cta-title">¿Tienes una comida o cena<br>de empresa a la vista?</h2>
+    <p style="font-size:15px; color:var(--ink-soft); margin-bottom:8px;">Cuéntanos lo básico y te proponemos opciones con criterio.</p>
+
+    <form id="uppereeat-form" action="https://formspree.io/f/XXXXXXXX" method="POST" style="margin:0;">
+    <input type="hidden" name="_subject" id="fs-subject" value="Propuesta UpperEat">
+    <input type="hidden" name="perfil_nivel" id="fs-nivel" value="">
+    <input type="hidden" name="puntuacion" id="fs-score" value="">
+    <input type="hidden" name="checklist_completo" id="fs-checklist" value="">
+    <div class="cta-fields">
+      <div class="field-wrap">
+        <span class="field-label">Ciudad</span>
+        <select id="f-ciudad">
+          <option value="" disabled selected>Selecciona ciudad</option>
+          <option>Madrid</option>
+          <option>Barcelona</option>
+          <option>Otra</option>
+        </select>
+      </div>
+      <div class="field-wrap">
+        <span class="field-label">Fecha aproximada</span>
+        <input id="f-fecha" type="text" placeholder="ej. 20 de junio">
+      </div>
+      <div class="field-wrap">
+        <span class="field-label">Número de personas</span>
+        <input id="f-personas" type="text" placeholder="ej. 8 personas">
+      </div>
+      <div class="field-wrap">
+        <span class="field-label">Presupuesto aproximado</span>
+        <input id="f-presupuesto" type="text" placeholder="ej. 80€ por persona">
+      </div>
+      <div class="field-wrap full">
+        <span class="field-label">Tipo de ocasión y cualquier detalle relevante</span>
+        <textarea id="f-ocasion" placeholder="Comida con cliente, celebración de equipo, nivel de privacidad, alergias, etc." style="min-height:64px;"></textarea>
+      </div>
+    </div>
+
+    <button class="cta-btn" id="ctaBtn" type="submit">Pedir propuesta a UpperEat</button>
+    <p class="cta-note" id="ctaNote">Respondemos en menos de 24 horas con opciones pensadas para tu ocasión.</p>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304.4 81.1" style="height:24px;width:auto;display:block;"><defs><style>.ld0{fill:#111111;}</style></defs><path class="ld0" d="M0,0h19.7v.4h-6.4v37.3c0,8,5.9,12.1,11.6,12.1,9.5,0,15.5-5.2,15.5-15.6V.5h-5.9V.1h13.2v.4h-6.9v34.5c0,10.9-7,15.4-16,15.4s-18.3-4.6-18.5-13.9V.5H0V0Z"/><path class="ld0" d="M53.4,17.4h-5.1v-.4h11.3v6.1c1-2.8,5.1-6.7,10.4-6.7,8.8,0,15.1,6.6,15.1,17.3s-6.5,16.7-15.7,16.7-8.7-4.2-9.8-6.7v22.9h5.7v.4h-17v-.4h5.1V17.4ZM59.6,40.1c0,5.4,4.4,9.8,9.9,9.9,7.2,0,9.1-7.4,9.1-16.7s-2.2-16.5-8.7-16.5c-5.6,0-10.3,3.8-10.3,10.4v12.9Z"/><path class="ld0" d="M131.9,39.2c1.4,5.5,3.2,11.1,9.8,11.1s11.3-5.3,12.2-7.2h.4c-1,2.6-4.3,7.6-12.6,7.6s-16.4-7-16.4-17.3,4.6-17.1,15.4-17.1,14.3,11,14.3,14.2c0,.2,0,.3,0,.5h-23.7c-.3,2.7,0,5.4.5,8.1ZM148.5,28.6c0-5-1.8-11.9-7.7-11.9s-8.2,6.7-9.2,11.7c-.2,1.2-.3,2.3-.3,2.3h17.2v-2.1Z"/><path class="ld0" d="M168.9,29.9c.9-3.5,3.8-12.8,9.5-13.3,4.2-.3,5.9,1.4,6.4,4.2.3,1.1-.3,2.3-1.4,2.7-.2,0-.3,0-.5,0-1.4,0-2.7-1.1-3-3-.3-1.7-.8-2.8-3.1-2.8-3.3,0-8.4,8.8-8.1,18.8v13h5.8v.4h-17v-.4h5.3V17.4h-5.3v-.4h11.1"/><path class="ld0" d="M192.2.4h-5.9V0h36v12.8h-.5c-.1-7.4-5-12.4-12.2-12.4h-10.5v23h5c7,0,9.4-4.5,9.4-9.1h.4v18.7h-.4c0-5.4-2.4-9.2-9.5-9.2h-5v25.7h9.2c10.9,0,16.3-2.8,16.3-14.8h.4v15.2h-38.6v-.4h5.9V.4Z"/><path class="ld0" d="M255.4,45c0,1.4.4,4.6,2.4,4.6s3.4-2,4.6-3.8h.4c-1.7,2.5-2.9,4.6-7,4.6-3.5,0-5.7-2.6-5.9-7.2-.4,1-1,2-1.6,2.9-.9,1.2-2.3,4.5-10.1,4.5s-9.5-3.5-9.5-8.7c0-8.5,11.2-10,18.9-10h2.2v-9.9c0-3.5-3.2-5.1-6.9-5.1s-7,1.4-7,4.1.8,2.2.8,3.9c.2,1-.6,2-1.6,2.2-.2,0-.4,0-.6,0-1.6,0-3-1.1-3.1-2.7-.4-3.8,4.1-8.1,11.6-8.1s12.5,3,12.5,8.8v19.8ZM247.8,32.3c-5.5,0-12.3.4-12.3,8.5s.5,9.2,5.3,9.2c6,0,8.2-5.7,9-7.5v-10.1h-2Z"/><path class="ld0" d="M267.3,17.4h-5.2v-.4h5.2l5-8.8h.8v8.8h8.5v.4h-8.5v28.4c0,2.9,1.2,4,3.4,4,2.2,0,4.2-1.5,4.9-3.6h.4c-.9,2.7-3.6,4.5-6.4,4.3-4.9,0-8.1-2.8-8.1-6.6v-26.5Z"/><path class="ld0" d="M91.3,17.4h-5.1v-.4h11.3v6.1c1-2.8,5.1-6.7,10.4-6.7,8.9,0,15.1,6.6,15.1,17.3s-6.5,16.7-15.7,16.7-8.7-4.2-9.8-6.7v22.9h5.7v.4h-17v-.4h5.1V17.4ZM97.5,40.1c0,5.4,4.4,9.8,9.9,9.9,7.2,0,9.1-7.4,9.1-16.7s-2.2-16.5-8.7-16.5c-5.6,0-10.3,3.8-10.3,10.4v12.9Z"/></svg></span>
+    <span class="footer-url">upper-eat.com</span>
+  </div>
+
+</div>
+
+<script>
+  // ── CONFIG ──────────────────────────────────────────────────────────────
+  // Max scores per question (for progress: q answered = at least 1 checked)
+  // Q1-Q3: max of selected scores
+  // Q4,Q6: exclusive, value of selected
+  // Q5: sum of selected (max 8)
+  // Q7: textarea chars > 10 = 2pts
+
+  // Score thresholds (out of ~25 max)
+  // 0-6 → L1, 7-13 → L2, 14-19 → L3, 20-25 → L4
+
+  const LEVELS = [
+    {
+      min: 0, max: 6,
+      name: 'Mesa funcional',
+      level: 1,
+      description: 'Tu próxima comida es un encuentro de equipo o un evento interno. El objetivo principal es generar comodidad y conexión entre las personas. El criterio de selección es práctico: que el sitio funcione bien para todos.',
+      recs: [
+        { label: 'Ambiente', text: 'Dinámico y cómodo, sin rigidez' },
+        { label: 'Prioridad', text: 'Menú claro y servicio sin complicaciones' },
+        { label: 'A evitar', text: 'Espacios demasiado formales o rígidos' }
+      ],
+      note: '<strong>UpperEat puede ayudarte</strong> a encontrar el sitio con el ambiente justo sin gastar tiempo buscando. Un lugar donde el equipo se sienta bien y la logística no sea un problema.'
+    },
+    {
+      min: 7, max: 13,
+      name: 'Mesa de negocio',
+      level: 2,
+      description: 'Tu comida tiene un objetivo profesional concreto. Habrá conversación importante y el entorno tiene que acompañarla, no distraerla. El restaurante debe facilitar el trabajo sin que se note que lo estás pensando.',
+      recs: [
+        { label: 'Ambiente', text: 'Buena acústica y distancia entre mesas' },
+        { label: 'Prioridad', text: 'Servicio ágil y discreción' },
+        { label: 'A evitar', text: 'Sitios ruidosos o demasiado informales' }
+      ],
+      note: '<strong>UpperEat puede ayudarte</strong> a elegir con criterio para que la decisión no sea un riesgo. Te proponemos opciones donde el espacio trabaja a tu favor desde el primer momento.'
+    },
+    {
+      min: 14, max: 19,
+      name: 'Mesa de representación',
+      level: 3,
+      description: 'Tu comida es una herramienta de negocio. El restaurante que eliges comunica tanto como lo que dices en la mesa — dice cómo entiendes a quien tienes delante y qué estándar tiene tu empresa.',
+      recs: [
+        { label: 'Ambiente', text: 'Privacidad, identidad y servicio cuidado' },
+        { label: 'Prioridad', text: 'Detalle en cada punto de contacto' },
+        { label: 'A evitar', text: 'Elegir solo por popularidad o novedad' }
+      ],
+      note: '<strong>UpperEat puede gestionar cada detalle</strong> para que la experiencia esté a la altura de la ocasión. Desde la propuesta hasta la confirmación, sin que tengas que preocuparte por nada.'
+    },
+    {
+      min: 20, max: 999,
+      name: 'Mesa de protocolo',
+      level: 4,
+      description: 'Tu comida es una decisión estratégica. Cada elemento — el espacio, el servicio, el timing, la privacidad — contribuye al resultado de la reunión. No se puede dejar nada al azar ni elegir por intuición.',
+      recs: [
+        { label: 'Ambiente', text: 'Privacidad garantizada y servicio de alto nivel' },
+        { label: 'Prioridad', text: 'Propuesta personalizada y gestión completa' },
+        { label: 'A evitar', text: 'Cualquier margen para la improvisación' }
+      ],
+      note: '<strong>UpperEat te acompaña desde el briefing hasta la sobremesa.</strong> Para este tipo de ocasión no trabajamos con listas: trabajamos con tu situación concreta y buscamos la mesa que encaja exactamente.'
+    }
+  ];
+
+  // ── STATE ────────────────────────────────────────────────────────────────
+  const answeredQuestions = new Set();
+  let totalScore = 0;
+
+  // ── UTILS ────────────────────────────────────────────────────────────────
+  function getLevel(score) {
+    return LEVELS.find(l => score >= l.min && score <= l.max) || LEVELS[0];
+  }
+
+  function calculateScore() {
+    let score = 0;
+
+    // Q1: max of selected
+    score += getMaxScore('1');
+    // Q2: max of selected
+    score += getMaxScore('2');
+    // Q3: max of selected
+    score += getMaxScore('3');
+    // Q4: exclusive → max (should be 1 checked)
+    score += getMaxScore('4');
+    // Q5: sum of all selected
+    score += getSumScore('5');
+    // Q6: exclusive → max
+    score += getMaxScore('6');
+    // Q7: textarea
+    const ta = document.getElementById('q7-textarea');
+    if (ta && ta.value.trim().length > 10) score += 2;
+    else if (ta && ta.value.trim().length > 0) score += 1;
+
+    return score;
+  }
+
+  function getMaxScore(q) {
+    const checked = document.querySelectorAll(`.opt-check[data-q="${q}"]:checked`);
+    let max = 0;
+    checked.forEach(cb => {
+      const s = parseInt(cb.dataset.score, 10);
+      if (s > max) max = s;
+    });
+    return max;
+  }
+
+  function getSumScore(q) {
+    const checked = document.querySelectorAll(`.opt-check[data-q="${q}"]:checked`);
+    let sum = 0;
+    checked.forEach(cb => { sum += parseInt(cb.dataset.score, 10); });
+    return sum;
+  }
+
+  function isQuestionAnswered(q) {
+    if (q === '7') {
+      const ta = document.getElementById('q7-textarea');
+      return ta && ta.value.trim().length > 0;
+    }
+    return document.querySelector(`.opt-check[data-q="${q}"]:checked`) !== null;
+  }
+
+  // ── UI UPDATES ───────────────────────────────────────────────────────────
+  function updateUI() {
+    // Recalculate answered
+    for (let i = 1; i <= 7; i++) {
+      const ans = isQuestionAnswered(String(i));
+      const block = document.getElementById('q' + i);
+      const check = document.getElementById('q' + i + '-check');
+      if (ans) {
+        answeredQuestions.add(i);
+        block && block.classList.add('answered');
+        check && (check.style.opacity = '1');
+      } else {
+        answeredQuestions.delete(i);
+        block && block.classList.remove('answered');
+        check && (check.style.opacity = '0');
+      }
+    }
+
+    const answered = answeredQuestions.size;
+    const score = calculateScore();
+    totalScore = score;
+    const level = getLevel(score);
+
+    // Progress bar
+    const pct = (answered / 7) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = answered + ' / 7 preguntas';
+
+    // Level name in tracker
+    const levelNameEl = document.getElementById('currentLevelName');
+    if (answered === 0) {
+      levelNameEl.textContent = '—';
+    } else {
+      levelNameEl.textContent = level.name;
+    }
+
+    // Score dots in tracker
+    const dots = document.querySelectorAll('#scoreDots .score-dot');
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i < level.level && answered > 0);
+    });
+
+    // Show result trigger when all 7 answered
+    const triggerWrap = document.getElementById('resultTriggerWrap');
+    if (answered === 7) {
+      triggerWrap.classList.add('visible');
+    } else {
+      triggerWrap.classList.remove('visible');
+      // Hide result if re-answering
+      document.getElementById('resultSection').classList.remove('visible');
+    }
+  }
+
+  function showResult() {
+    const score = calculateScore();
+    const level = getLevel(score);
+    const MAX_SCORE = 25;
+
+    // Level scale highlight
+    document.querySelectorAll('.level-scale-item').forEach(el => {
+      el.classList.toggle('current', parseInt(el.dataset.level) === level.level);
+    });
+
+    // Level name
+    document.getElementById('resultLevelName').textContent = level.name;
+
+    // Score
+    document.getElementById('resultScoreNum').textContent = 'Puntuación: ' + score + ' / ' + MAX_SCORE;
+
+    // Result dots
+    document.querySelectorAll('#resultDots .result-dot').forEach((d, i) => {
+      d.classList.toggle('lit', i < level.level);
+    });
+
+    // Description
+    document.getElementById('resultDescription').textContent = level.description;
+
+    // Recs
+    const recsEl = document.getElementById('resultRecs');
+    recsEl.innerHTML = level.recs.map(r =>
+      `<div class="result-rec-card">
+        <div class="result-rec-label">${r.label}</div>
+        <div class="result-rec-text">${r.text}</div>
+      </div>`
+    ).join('');
+
+    // UpperEat note
+    document.getElementById('resultUpperEatNote').innerHTML = level.note;
+
+    // Show section
+    const resultSection = document.getElementById('resultSection');
+    resultSection.classList.add('visible');
+    setTimeout(() => {
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+
+  // ── EVENTS ───────────────────────────────────────────────────────────────
+  // Checkboxes
+  document.querySelectorAll('.opt-check').forEach(cb => {
+    cb.addEventListener('change', function() {
+      // Exclusive behavior (Q4, Q6)
+      if (this.classList.contains('exclusive') && this.checked) {
+        const q = this.dataset.q;
+        document.querySelectorAll(`.opt-check.exclusive[data-q="${q}"]`).forEach(other => {
+          if (other !== this) other.checked = false;
+        });
+      }
+      updateUI();
+    });
+  });
+
+  // Textarea Q7
+  const ta7 = document.getElementById('q7-textarea');
+  if (ta7) {
+    ta7.addEventListener('input', updateUI);
+  }
+
+  // Result trigger
+  document.getElementById('resultTriggerBtn').addEventListener('click', showResult);
+
+  // Initial
+  updateUI();
+
+  // ── FORMSPREE HANDLER ───────────────────────────────────────────────────
+  // INSTRUCCIÓN: reemplaza XXXXXXXX con tu ID de Formspree (formspree.io/f/TU-ID)
+
+  const Q_LABELS = {
+    '1': '1. Objetivo de la comida',
+    '2': '2. Quien se sienta a la mesa',
+    '3': '3. Tono de la comida',
+    '4': '4. Nivel de privacidad',
+    '5': '5. Que no puede fallar',
+    '6': '6. Tiempo disponible'
+  };
+
+  function buildChecklist() {
+    let lines = '';
+    for (let q = 1; q <= 6; q++) {
+      const checked = document.querySelectorAll('.opt-check[data-q="' + q + '"]:checked');
+      const label = Q_LABELS[String(q)];
+      if (checked.length) {
+        const answers = Array.from(checked).map(function(cb) {
+          return cb.closest('.opt-label').querySelector('.opt-text').textContent.trim();
+        }).join(', ');
+        lines += label + ': ' + answers + ' | ';
+      } else {
+        lines += label + ': (sin respuesta) | ';
+      }
+    }
+    const q7val = (document.getElementById('q7-textarea').value || '').trim();
+    lines += '7. Que quieres que recuerden: ' + (q7val || '(sin respuesta)');
+    return lines;
+  }
+
+  document.getElementById('uppereeat-form').addEventListener('submit', function(e) {
+    const ciudad = document.getElementById('f-ciudad').value;
+    if (!ciudad) {
+      e.preventDefault();
+      document.getElementById('f-ciudad').focus();
+      const note = document.getElementById('ctaNote');
+      const orig = note.textContent;
+      note.textContent = 'Por favor, selecciona al menos la ciudad antes de enviar.';
+      note.style.color = '#b8903c';
+      setTimeout(function() { note.textContent = orig; note.style.color = ''; }, 3000);
+      return;
+    }
+    const score = calculateScore();
+    const level = getLevel(score);
+    document.getElementById('fs-nivel').value = level.name;
+    document.getElementById('fs-score').value = score + '/25';
+    document.getElementById('fs-subject').value = 'Propuesta UpperEat — ' + level.name + ' — ' + ciudad;
+    document.getElementById('fs-checklist').value = buildChecklist();
+  });
+
+</script>
+
+</body>
+</html>
